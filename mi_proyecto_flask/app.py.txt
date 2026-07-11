@@ -1,0 +1,15 @@
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def inicio():
+    # Variables de Python que queremos enviar a la página web
+    titulo_web = "Panel de Control - Mi Aplicación Base"
+    mensaje_sistema = "Conexión en red establecida con éxito."
+    
+    # Renderizamos la plantilla index.html pasándole las variables
+    return render_template('index.html', titulo=titulo_web, mensaje=mensaje_sistema)
+
+if __name__ == '__main__':
+    app.run(debug=True)
